@@ -16,6 +16,31 @@ function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    useEffect(() => {
+        const controller = new AbortController();
+
+        api.get<HealthResponse>('/health', {
+            signal: controller.signal,
+        })
+            .then((response) => {
+                if (!controller.signal.aborted) {
+                    setHealth(response.data);
+                }
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) {
+                    setError('Не удалось подключиться к серверу');
+                }
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            });
+
+        return () => controller.abort();
+    }, []);
+
     const checkHealth = async () => {
         setLoading(true);
         setError('');
@@ -30,10 +55,6 @@ function App() {
             setLoading(false);
         }
     };
-
-    useEffect(() => {
-        checkHealth();
-    }, []);
 
     return (
         <main className="container">
