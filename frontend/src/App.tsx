@@ -6,19 +6,23 @@ import {
 } from 'react-router-dom';
 
 import { AuthProvider } from './context/AuthContext';
-
 import ProtectedRoute from './components/ProtectedRoute';
 
+import DashboardLayout from './layouts/DashboardLayout';
+import UsersPage from './pages/UsersPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
+import ProfilePage from './pages/ProfilePage';
 
-import './App.css';
+import './styles/auth.css';
+import './styles/dashboard.css';
 
 export default function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
+
                 <Routes>
 
                     <Route
@@ -33,10 +37,30 @@ export default function App() {
 
                     <Route element={<ProtectedRoute />}>
 
-                        <Route
-                            path="/"
-                            element={<DashboardPage />}
-                        />
+                        <Route element={<DashboardLayout />}>
+
+                            <Route
+                                index
+                                element={<DashboardPage />}
+                            />
+
+                            <Route
+                                path="profile"
+                                element={<ProfilePage />}
+                            />
+
+                            <Route
+                                element={
+                                    <ProtectedRoute permission="users.view" />
+                                }
+                            >
+                                <Route
+                                    path="users"
+                                    element={<UsersPage />}
+                                />
+                            </Route>
+
+                        </Route>
 
                     </Route>
 
@@ -46,6 +70,7 @@ export default function App() {
                     />
 
                 </Routes>
+
             </AuthProvider>
         </BrowserRouter>
     );

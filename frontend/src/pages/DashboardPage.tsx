@@ -1,80 +1,103 @@
-import { useState } from 'react';
+import {
+    ShieldCheck,
+    KeyRound,
+    UserCircle,
+    CircleCheck,
+} from 'lucide-react';
+
 import { useAuth } from '../context/AuthContext';
-import { LogOut, ShieldCheck } from 'lucide-react';
 
 export default function DashboardPage() {
-    const { user, logout } = useAuth();
-
-    const [error, setError] = useState('');
-    const [submitting, setSubmitting] = useState(false);
+    const { user } = useAuth();
 
     const roles = user?.roles ?? [];
     const permissions = user?.permissions ?? [];
 
-    const handleLogout = async () => {
-        setSubmitting(true);
-        setError('');
-
-        try {
-            await logout();
-        } catch {
-            setError('Не удалось завершить сессию');
-        } finally {
-            setSubmitting(false);
-        }
-    };
+    const stats = [
+        {
+            title: 'Назначенные роли',
+            value: roles.length,
+            icon: ShieldCheck,
+        },
+        {
+            title: 'Разрешения',
+            value: permissions.length,
+            icon: KeyRound,
+        },
+        {
+            title: 'Статус аккаунта',
+            value: user?.is_active ? 'Активен' : 'Неактивен',
+            icon: CircleCheck,
+        },
+    ];
 
     return (
-        <main className="dashboard-preview">
+        <section>
 
-            <div className="dashboard-card">
+            <div className="page-heading">
+                <h1>Панель управления</h1>
 
-                <ShieldCheck size={48} color="#16a34a" />
+                <p>
+                    Добро пожаловать, {user?.name}!
+                </p>
+            </div>
 
-                <h1>
-                    Добро пожаловать, {user?.name ?? 'Пользователь'}!
-                </h1>
+            <div className="stats-grid">
 
-                <p>Авторизация выполнена успешно.</p>
+                {stats.map((item) => (
+                    <div
+                        className="stat-card"
+                        key={item.title}
+                    >
+                        <div className="stat-icon">
+                            <item.icon size={23} />
+                        </div>
 
-                <div className="profile-info">
+                        <p>{item.title}</p>
 
-                    <p>Email: {user?.email}</p>
-
-                    <p>
-                        Роли: {
-                            roles.length > 0
-                                ? roles.map(
-                                    (role) => role.name
-                                ).join(', ')
-                                : 'Роли не назначены'
-                        }
-                    </p>
-
-                    <p>
-                        Количество разрешений: {permissions.length}
-                    </p>
-
-                </div>
-
-                {error && (
-                    <div className="alert-error">{error}</div>
-                )}
-
-                <button
-                    className="primary-button"
-                    disabled={submitting}
-                    onClick={handleLogout}
-                >
-                    <LogOut size={18} />
-
-                    {submitting
-                        ? 'Выход...'
-                        : 'Выйти из системы'}
-                </button>
+                        <h2>{item.value}</h2>
+                    </div>
+                ))}
 
             </div>
 
-        </main>
+            <div className="admin-panel">
+
+                <h2>
+                    <UserCircle size={23} />
+                    Моя учётная запись
+                </h2>
+
+                <div className="detail-row">
+                    <span>Имя</span>
+                    <strong>{user?.name}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Email</span>
+                    <strong>{user?.email}</strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Роли</span>
+                    <strong>
+                        {roles.map((role) => role.name).join(', ')}
+                    </strong>
+                </div>
+
+                <div className="detail-row">
+                    <span>Последний вход</span>
+                    <strong>
+                        {user?.last_login_at
+                            ? new Date(
+                                user.last_login_at
+                            ).toLocaleString('ru-RU')
+                            : 'Нет данных'}
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
     );
 }

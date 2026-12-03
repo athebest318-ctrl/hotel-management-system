@@ -1,0 +1,74 @@
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.profile-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-form label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-form input {
+    width: 100%;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    background: white;
+    color: #0f172a;
+    outline: none;
+}
+
+.profile-form input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.profile-form .primary-button {
+    align-self: flex-start;
+    width: auto;
+}
+
+.profile-avatar-large {
+    width: 85px;
+    height: 85px;
+    margin: 15px auto;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.profile-identity {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-identity h3 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.profile-identity p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
