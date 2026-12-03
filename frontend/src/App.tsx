@@ -1,135 +1,52 @@
-import { useEffect, useState } from 'react';
-import { api } from './services/api';
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+} from 'react-router-dom';
+
+import { AuthProvider } from './context/AuthContext';
+
+import ProtectedRoute from './components/ProtectedRoute';
+
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import DashboardPage from './pages/DashboardPage';
+
 import './App.css';
 
-interface HealthResponse {
-    success: boolean;
-    application: string;
-    version: string;
-    backend: string;
-    database: string;
-    status: string;
-}
-
-function App() {
-    const [health, setHealth] = useState<HealthResponse | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        api.get<HealthResponse>('/health', {
-            signal: controller.signal,
-        })
-            .then((response) => {
-                if (!controller.signal.aborted) {
-                    setHealth(response.data);
-                }
-            })
-            .catch(() => {
-                if (!controller.signal.aborted) {
-                    setError('Не удалось подключиться к серверу');
-                }
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            });
-
-        return () => controller.abort();
-    }, []);
-
-    const checkHealth = async () => {
-        setLoading(true);
-        setError('');
-        setHealth(null);
-
-        try {
-            const response = await api.get<HealthResponse>('/health');
-            setHealth(response.data);
-        } catch {
-            setError('Не удалось подключиться к серверу');
-        } finally {
-            setLoading(false);
-        }
-    };
-
+export default function App() {
     return (
-        <main className="container">
-            <header>
-                <div className="subtitle">
-                    HOTEL MANAGEMENT SYSTEM
-                </div>
-                <h1>Панель состояния системы</h1>
-                <p>Этап 1 — настройка инфраструктуры</p>
-            </header>
+        <BrowserRouter>
+            <AuthProvider>
+                <Routes>
 
-            <div className="cards">
-                <div className="card">
-                    <span>FRONTEND</span>
-                    <h2>React</h2>
-                    <div className="status success">
-                        Работает
-                    </div>
-                </div>
+                    <Route
+                        path="/login"
+                        element={<LoginPage />}
+                    />
 
-                <div className="card">
-                    <span>BACKEND</span>
-                    <h2>Laravel 13</h2>
-                    <div className={`status ${
-                        health?.success ? 'success' : 'pending'
-                    }`}>
-                        {loading
-                            ? 'Проверка...'
-                            : health?.success
-                                ? 'Подключён'
-                                : 'Недоступен'}
-                    </div>
-                </div>
+                    <Route
+                        path="/register"
+                        element={<RegisterPage />}
+                    />
 
-                <div className="card">
-                    <span>DATABASE</span>
-                    <h2>MySQL 8</h2>
-                    <div className={`status ${
-                        health?.database === 'connected'
-                            ? 'success'
-                            : 'pending'
-                    }`}>
-                        {loading
-                            ? 'Проверка...'
-                            : health?.database === 'connected'
-                                ? 'Подключена'
-                                : 'Нет подключения'}
-                    </div>
-                </div>
-            </div>
+                    <Route element={<ProtectedRoute />}>
 
-            <section className="details">
-                <h2>Ответ REST API</h2>
+                        <Route
+                            path="/"
+                            element={<DashboardPage />}
+                        />
 
-                {loading && <p>Проверяем соединение...</p>}
+                    </Route>
 
-                {error && <p className="error">{error}</p>}
+                    <Route
+                        path="*"
+                        element={<Navigate to="/" replace />}
+                    />
 
-                {health && (
-                    <pre>{JSON.stringify(health, null, 4)}</pre>
-                )}
-
-                <button
-                    onClick={checkHealth}
-                    disabled={loading}
-                >
-                    Проверить соединение
-                </button>
-            </section>
-
-            <footer>
-                Hotel Management System — 2026
-            </footer>
-        </main>
+                </Routes>
+            </AuthProvider>
+        </BrowserRouter>
     );
 }
-
-export default App;
