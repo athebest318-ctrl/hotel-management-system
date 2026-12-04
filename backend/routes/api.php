@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Api\V1\UserController;
-
+use App\Http\Controllers\Api\V1\GuestController;
 use App\Http\Controllers\Api\V1\FloorController;
 use App\Http\Controllers\Api\V1\RoomTypeController;
 use App\Http\Controllers\Api\V1\RoomController;
@@ -234,4 +234,41 @@ Route::prefix('v1')
                     RoomController::class, 'destroy'
                 ]);
             });
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Guest management
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('v1')
+    ->middleware(['auth:sanctum', 'active'])
+    ->group(function () {
+
+        Route::get('/guests', [GuestController::class, 'index'])
+            ->middleware('permission:guests.view')
+            ->name('guests.index');
+
+        Route::get('/guests/{guest}', [GuestController::class, 'show'])
+            ->withTrashed()
+            ->middleware('permission:guests.view')
+            ->name('guests.show');
+
+        Route::post('/guests', [GuestController::class, 'store'])
+            ->middleware('permission:guests.create')
+            ->name('guests.store');
+
+        Route::patch('/guests/{guest}', [GuestController::class, 'update'])
+            ->middleware('permission:guests.update')
+            ->name('guests.update');
+
+        Route::delete('/guests/{guest}', [GuestController::class, 'destroy'])
+            ->middleware('permission:guests.update')
+            ->name('guests.destroy');
+
+        Route::patch('/guests/{guest}/restore', [GuestController::class, 'restore'])
+            ->withTrashed()
+            ->middleware('permission:guests.update')
+            ->name('guests.restore');
     });
