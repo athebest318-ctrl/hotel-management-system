@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Api\V1\UserController;
 
+use App\Http\Controllers\Api\V1\FloorController;
+use App\Http\Controllers\Api\V1\RoomTypeController;
+use App\Http\Controllers\Api\V1\RoomController;
+
 Route::prefix('v1')->group(function () {
 
     /*
@@ -140,4 +144,94 @@ Route::prefix('v1')
             'updateStatus',
         ])->middleware('permission:users.delete');
 
+    });
+/*
+|--------------------------------------------------------------------------
+| Stage 3 — Room Management
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('v1')
+    ->middleware(['auth:sanctum', 'active'])
+    ->group(function () {
+
+        // Просмотр
+        Route::middleware('permission:rooms.view')
+            ->group(function () {
+
+                Route::get('/floors', [
+                    FloorController::class, 'index'
+                ]);
+
+                Route::get('/floors/{floor}', [
+                    FloorController::class, 'show'
+                ]);
+
+                Route::get('/room-types', [
+                    RoomTypeController::class, 'index'
+                ]);
+
+                Route::get('/room-types/{roomType}', [
+                    RoomTypeController::class, 'show'
+                ]);
+
+                Route::get('/rooms', [
+                    RoomController::class, 'index'
+                ]);
+
+                Route::get('/rooms/{room}', [
+                    RoomController::class, 'show'
+                ]);
+            });
+
+        // Создание
+        Route::middleware('permission:rooms.create')
+            ->group(function () {
+
+                Route::post('/floors', [
+                    FloorController::class, 'store'
+                ]);
+
+                Route::post('/room-types', [
+                    RoomTypeController::class, 'store'
+                ]);
+
+                Route::post('/rooms', [
+                    RoomController::class, 'store'
+                ]);
+            });
+
+        // Редактирование
+        Route::middleware('permission:rooms.update')
+            ->group(function () {
+
+                Route::patch('/floors/{floor}', [
+                    FloorController::class, 'update'
+                ]);
+
+                Route::patch('/room-types/{roomType}', [
+                    RoomTypeController::class, 'update'
+                ]);
+
+                Route::patch('/rooms/{room}', [
+                    RoomController::class, 'update'
+                ]);
+            });
+
+        // Удаление
+        Route::middleware('permission:rooms.delete')
+            ->group(function () {
+
+                Route::delete('/floors/{floor}', [
+                    FloorController::class, 'destroy'
+                ]);
+
+                Route::delete('/room-types/{roomType}', [
+                    RoomTypeController::class, 'destroy'
+                ]);
+
+                Route::delete('/rooms/{room}', [
+                    RoomController::class, 'destroy'
+                ]);
+            });
     });

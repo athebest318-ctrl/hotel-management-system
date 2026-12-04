@@ -7,7 +7,7 @@ import {
 
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-
+import RoomsPage from './pages/RoomsPage';
 import DashboardLayout from './layouts/DashboardLayout';
 import UsersPage from './pages/UsersPage';
 import LoginPage from './pages/LoginPage';
@@ -17,6 +17,8 @@ import ProfilePage from './pages/ProfilePage';
 
 import './styles/auth.css';
 import './styles/dashboard.css';
+import FloorsPage from './pages/FloorsPage';
+import RoomTypesPage from './pages/RoomTypesPage';
 
 export default function App() {
     return (
@@ -48,7 +50,26 @@ export default function App() {
                                 path="profile"
                                 element={<ProfilePage />}
                             />
+                                    <Route
+                                        element={
+                                            <ProtectedRoute permission="rooms.view" />
+                                        }
+                                    >
+                                        <Route
+                                            path="rooms"
+                                            element={<RoomsPage />}
+                                        />
 
+                                        <Route
+                                            path="floors"
+                                            element={<FloorsPage />}
+                                        />
+
+                                        <Route
+                                            path="room-types"
+                                            element={<RoomTypesPage />}
+                                        />
+                                                 </Route>
                             <Route
                                 element={
                                     <ProtectedRoute permission="users.view" />
