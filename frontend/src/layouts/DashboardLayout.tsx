@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+
 import {
+    Layers,
+    BedDouble,
     Hotel,
     LayoutDashboard,
     Users,
@@ -20,25 +23,43 @@ export default function DashboardLayout() {
     const [submitting, setSubmitting] = useState(false);
 
     const navigation = [
-        {
-            path: '/',
-            label: 'Главная',
-            icon: LayoutDashboard,
-            visible: true,
-        },
-        {
-            path: '/users',
-            label: 'Пользователи',
-            icon: Users,
-            visible: hasPermission('users.view'),
-        },
-        {
-            path: '/profile',
-            label: 'Мой профиль',
-            icon: UserCircle,
-            visible: true,
-        },
-    ];
+    {
+        path: '/',
+        label: 'Главная',
+        icon: LayoutDashboard,
+        visible: true,
+    },
+    {
+        path: '/users',
+        label: 'Пользователи',
+        icon: Users,
+        visible: hasPermission('users.view'),
+    },
+    {
+        path: '/rooms',
+        label: 'Номерной фонд',
+        icon: Hotel,
+        visible: hasPermission('rooms.view'),
+    },
+    {
+        path: '/floors',
+        label: 'Этажи',
+        icon: Layers,
+        visible: hasPermission('rooms.view'),
+    },
+    {
+        path: '/room-types',
+        label: 'Категории номеров',
+        icon: BedDouble,
+        visible: hasPermission('rooms.view'),
+    },
+    {
+        path: '/profile',
+        label: 'Мой профиль',
+        icon: UserCircle,
+        visible: true,
+    },
+];
 
     const handleLogout = async () => {
         setSubmitting(true);
@@ -101,7 +122,9 @@ export default function DashboardLayout() {
                 <div className="sidebar-bottom">
 
                     {error && (
-                        <p className="sidebar-error">{error}</p>
+                        <p className="sidebar-error">
+                            {error}
+                        </p>
                     )}
 
                     <button
@@ -110,8 +133,11 @@ export default function DashboardLayout() {
                         disabled={submitting}
                     >
                         <LogOut size={20} />
+
                         <span>
-                            {submitting ? 'Выход...' : 'Выйти'}
+                            {submitting
+                                ? 'Выход...'
+                                : 'Выйти'}
                         </span>
                     </button>
 

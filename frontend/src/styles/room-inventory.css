@@ -1,0 +1,250 @@
+.inventory-page {
+    min-width: 0;
+}
+
+/* Фильтры */
+
+.room-filters-panel {
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.inventory-page .room-filters {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.room-search {
+    display: flex;
+    align-items: center;
+    flex: 1 1 200px;
+    min-width: 0;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+}
+
+.room-search input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+}
+
+.room-search:focus-within {
+    border-color: #2563eb;
+}
+
+.room-filters select {
+    width: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.room-filters select:focus {
+    border-color: #2563eb;
+}
+
+.room-filters button {
+    width: auto;
+    min-height: 44px;
+}
+
+.rooms-count {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* Сетка номеров */
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 18px;
+}
+
+.room-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 20px;
+    transition:
+        box-shadow 0.2s,
+        border-color 0.2s;
+}
+
+.room-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.room-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.room-card-header strong {
+    font-size: 25px;
+    color: #0f172a;
+}
+
+.room-card-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+/* Статусы номеров */
+
+.room-status {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.status-available {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.status-occupied {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.status-cleaning {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.status-maintenance {
+    color: #7e22ce;
+    background: #f3e8ff;
+}
+
+.status-out_of_service {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* Информация о номере */
+
+.room-card-category {
+    font-size: 17px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.room-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.room-card-details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.room-card-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+}
+
+.room-card-price strong {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.room-card-price small {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.room-card-notes {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.room-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: auto;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Адаптация для небольших экранов */
+
+@media (max-width: 768px) {
+    .inventory-page .room-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .room-search {
+        flex: auto;
+    }
+
+    .room-filters select,
+    .room-filters button {
+        width: 100%;
+    }
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+    }
+}
